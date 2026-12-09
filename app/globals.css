@@ -1,26 +1,119 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * ─── Theme tokens ────────────────────────────────────────────────
+ * Tweak the palette here. Every token becomes a Tailwind utility,
+ * e.g. --color-lavender → bg-lavender, text-lavender, border-lavender.
+ */
+@theme {
+  /* Core palette */
+  --color-lavender: #f5f0ff;   /* page background */
+  --color-lilac: #e9e0ff;      /* soft surfaces, hover fills */
+  --color-primary: #b79cff;    /* soft purple */
+  --color-accent: #6b4ee6;     /* headings, buttons */
+  --color-accent-deep: #4f35c2;/* pressed / hover on accent */
+  --color-plum: #2a1b4d;       /* body text */
+  --color-plum-soft: #5b4a80;  /* secondary text (AA on lavender) */
+  --color-card: #ffffff;
+
+  /* Fonts (wired up via next/font in app/layout.tsx) */
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Shadows */
+  --shadow-soft: 0 1px 2px rgb(42 27 77 / 0.04), 0 8px 24px -8px rgb(107 78 230 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(42 27 77 / 0.05), 0 20px 40px -12px rgb(107 78 230 / 0.28);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-lavender);
+  color: var(--color-plum);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: var(--color-primary);
+  color: var(--color-plum);
+}
+
+/* Visible, on-brand keyboard focus */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Hide the native cursor only when the custom cursor is active
+   (class is added by <CustomCursor/> on fine-pointer devices). */
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+
+/* ─── Penguin idle animations ─────────────────────────────────── */
+.penguin-animated .penguin-bob,
+.penguin-animated .penguin-blink,
+.penguin-animated .penguin-type-l,
+.penguin-animated .penguin-type-r,
+.penguin-animated .penguin-sway,
+.penguin-animated .penguin-chute,
+.penguin-animated .penguin-dizzy,
+.penguin-animated .penguin-float,
+.penguin-animated .penguin-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.penguin-animated .penguin-bob { animation: penguin-bob 3.6s ease-in-out infinite; }
+.penguin-animated .penguin-blink { animation: penguin-blink 5s ease-in-out infinite; }
+.penguin-animated .penguin-type-l { transform-origin: top center; animation: penguin-type 0.9s ease-in-out infinite; }
+.penguin-animated .penguin-type-r { transform-origin: top center; animation: penguin-type 0.9s ease-in-out infinite -0.45s; }
+.penguin-animated .penguin-sway { transform-origin: top center; animation: penguin-sway 4s ease-in-out infinite; }
+.penguin-animated .penguin-chute { transform-origin: top center; animation: penguin-sway 5s ease-in-out infinite; }
+.penguin-animated .penguin-dizzy { animation: penguin-spin 2.4s linear infinite; }
+.penguin-animated .penguin-float { animation: penguin-float 3s ease-in-out infinite; }
+.penguin-animated .penguin-glow { animation: penguin-glow 2.8s ease-in-out infinite; }
+
+@keyframes penguin-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes penguin-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes penguin-type { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-5deg); } }
+@keyframes penguin-sway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes penguin-spin { to { transform: rotate(360deg); } }
+@keyframes penguin-float { 0%, 100% { transform: translateY(0); opacity: 0.9; } 50% { transform: translateY(-8px); opacity: 0.5; } }
+@keyframes eq { from { height: 3px; } to { height: 12px; } }
+@keyframes progress { from { width: 0%; } to { width: 100%; } }
+@keyframes penguin-glow { 0%, 100% { opacity: 0.18; } 50% { opacity: 0.32; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* "let's chat" sign swings gently under the skydiving penguin */
+.penguin-sign { display: inline-block; transform-origin: top center; animation: penguin-sway 3.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .penguin-sign { animation: none; } }
+
+/* Solid clouds drifting behind the skydive */
+.cloud { animation: cloud-drift 18s ease-in-out infinite alternate; }
+@keyframes cloud-drift { from { transform: translateX(-24px); } to { transform: translateX(24px); } }
+@media (prefers-reduced-motion: reduce) { .cloud { animation: none; } }
