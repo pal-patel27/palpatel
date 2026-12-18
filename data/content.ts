@@ -262,10 +262,22 @@ export type FunFact = {
 };
 
 export const funFacts: FunFact[] = [
-  { emoji: "🪂", front: "I skydive", back: "TODO: add a line about your first jump / jump count." },
+  {
+    emoji: "🪂",
+    front: "Skydiving & hiking",
+    back: "I love hiking and skydiving. Next goal: getting my skydiving licence!",
+  },
   { emoji: "🐧", front: "I love penguins", back: "Hence the two running this website." },
-  { emoji: "🌐", front: "Competitive Model UN", back: "President, 5 conferences chaired, 50+ delegates each." },
-  { emoji: "📚", front: "Reading & hiking", back: "TODO: favourite book or trail." },
+  {
+    emoji: "🌐",
+    front: "Model United Nations",
+    back: "President. I've been to 5+ conferences and led a chapter of 90 students.",
+  },
+  {
+    emoji: "📚",
+    front: "Reading",
+    back: "I love fiction and non-fiction. Recent favourites: The Power of Your Subconscious Mind, The Let Them Theory and Atomic Habits.",
+  },
   { emoji: "✨", front: "TODO: Fun fact", back: "TODO: The story behind it.", placeholder: true },
   { emoji: "✨", front: "TODO: Fun fact", back: "TODO: The story behind it.", placeholder: true },
 ];
@@ -277,12 +289,23 @@ export type Song = {
   spotifyUrl?: string;
 };
 
+// Rotates in this order on the "Now playing" card. Add, remove or reorder freely.
+// Songs still marked TODO are skipped on the live site.
 export const nowOnRepeat: Song[] = [
-  { artist: "Daniel Caesar", song: "TODO: song title" },
-  { artist: "Taylor Swift", song: "TODO: song title" },
+  { artist: "Daniel Caesar", song: "Cool" },
+  { artist: "Taylor Swift", song: "This Love" },
+  { artist: "Frank Ocean", song: "Godspeed" },
+  { artist: "Minh", song: "butterfly" },
+  { artist: "Giveon", song: "World We Created" },
+  { artist: "Daniel Caesar", song: "Get You" },
+  { artist: "Taylor Swift", song: "Love Story" },
+  { artist: "Frank Ocean", song: "White Ferrari" },
+  { artist: "Minh", song: "reciprocate" },
+  { artist: "Daniel Caesar", song: "Blessed" },
+  { artist: "Taylor Swift", song: "Paper Rings" },
+  { artist: "Frank Ocean", song: "Thinkin Bout You" },
+  { artist: "Minh", song: "angelbites" },
+  { artist: "Daniel Caesar", song: "Streetcar" },
   { artist: "Arijit Singh", song: "TODO: song title" },
-  { artist: "Frank Ocean", song: "TODO: song title" },
-  { artist: "Giveon", song: "TODO: song title" },
   { artist: "Drake", song: "TODO: song title" },
-  { artist: "Minh", song: "TODO: song title" },
 ];

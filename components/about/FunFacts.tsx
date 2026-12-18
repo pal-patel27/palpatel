@@ -15,7 +15,7 @@ export function FlipCard({ fact }: { fact: FunFact }) {
       onClick={() => setFlipped((f) => !f)}
       aria-pressed={flipped}
       aria-label={`${fact.front}. ${flipped ? orFallback(fact.back, "Ask me about it!") : "Flip card to read more"}`}
-      className="group block h-52 w-full rounded-lg text-left [perspective:1000px]"
+      className="group block h-60 w-full rounded-lg text-left [perspective:1000px]"
     >
       <span
         className="relative block h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] [transform-style:preserve-3d]"

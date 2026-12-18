@@ -3,7 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { nowOnRepeat } from "@/data/content";
-import { orFallback } from "@/lib/todo";
+import { SHOW_DRAFTS, isTodo, orFallback } from "@/lib/todo";
 import { PauseIcon, PlayIcon, SkipIcon } from "../icons";
 
 const ROTATE_MS = 7000;
@@ -15,7 +15,7 @@ export default function NowPlaying() {
   const reduce = useReducedMotion();
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(true);
-  const songs = nowOnRepeat;
+  const songs = SHOW_DRAFTS ? nowOnRepeat : nowOnRepeat.filter((s) => !isTodo(s.song));
 
   useEffect(() => {
     if (reduce) setPlaying(false);
