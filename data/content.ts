@@ -156,7 +156,7 @@ export const cs = {
 export const business = {
   label: "Business Pal",
   // Shown under "Business" on the home dashboard
-  school: "Laurier",
+  school: "Wilfrid Laurier University",
   program: "Business Administration",
   gradYear: "2031",
   blurb: "Leadership, operations & building teams.",
