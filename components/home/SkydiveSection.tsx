@@ -107,7 +107,7 @@ export default function SkydiveSection() {
       {/* Ground + landing */}
       <div className="relative border-t-[1.5px] border-plum pb-8 pt-10 text-center">
         <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">0 ft · touchdown</p>
-        <p className="mt-2 font-display text-2xl font-bold text-plum sm:text-3xl">Thanks for jumping in.</p>
+        <p className="mt-2 font-display text-2xl font-bold text-plum sm:text-3xl">You have landed. Let&apos;s connect!</p>
         <a
           href={`mailto:${links.email}`}
           className="mt-5 inline-flex items-center gap-2 rounded-lg border-[1.5px] border-plum bg-card px-5 py-2.5 font-display font-semibold text-plum transition hover:-translate-y-0.5 hover:bg-accent hover:text-white hover:shadow-lift"
