@@ -74,7 +74,7 @@ export const cs = {
   label: "CS Pal",
   // Shown under "CS" on the home dashboard
   school: "University of Waterloo",
-  program: "Honours Computer Science",
+  program: "Honours Bachelor of Computer Science (BCS)",
   gradYear: "2031",
   blurb: "Code, algorithms & building products people use.",
   intro:
@@ -157,7 +157,7 @@ export const business = {
   label: "Business Pal",
   // Shown under "Business" on the home dashboard
   school: "Wilfrid Laurier University",
-  program: "Business Administration",
+  program: "Bachelor of Business Administration (BBA)",
   gradYear: "2031",
   blurb: "Leadership, operations & building teams.",
   intro:
