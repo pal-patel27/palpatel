@@ -72,6 +72,10 @@ export type Stat = {
 // ── CS side ──────────────────────────────────────────────────────
 export const cs = {
   label: "CS Pal",
+  // Shown under "CS" on the home dashboard
+  school: "University of Waterloo",
+  program: "Honours Computer Science",
+  gradYear: "2031",
   blurb: "Code, algorithms & building products people use.",
   intro:
     "I like turning messy real-world problems into clean, working software, from functional programs in CS 135 to full-stack apps with real payments.",
@@ -151,6 +155,10 @@ export const cs = {
 // ── Business side ────────────────────────────────────────────────
 export const business = {
   label: "Business Pal",
+  // Shown under "Business" on the home dashboard
+  school: "Laurier",
+  program: "Business Administration",
+  gradYear: "2031",
   blurb: "Leadership, operations & building teams.",
   intro:
     "Mentoring, organizing and operating: I like building the teams, systems and events that help people show up at their best.",

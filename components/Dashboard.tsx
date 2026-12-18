@@ -87,7 +87,10 @@ export default function Dashboard() {
           className={`${half} col-start-1 hover:bg-card focus-visible:bg-card`}
         >
           <h2 className="text-[1.9rem] font-bold leading-none text-plum min-[400px]:text-4xl sm:text-6xl lg:text-7xl">CS</h2>
-          <p className="mt-2 max-w-[16rem] text-sm text-plum-soft sm:text-base">{cs.blurb}</p>
+          <p className="mt-3 font-display text-base font-bold leading-tight text-accent sm:text-xl">{cs.school}</p>
+          <p className="mt-1 text-xs font-medium text-plum sm:text-sm">{cs.program}</p>
+          <p className="text-xs text-plum-soft sm:text-sm">Class of {cs.gradYear}</p>
+          <p className="mt-2 hidden max-w-[16rem] text-sm text-plum-soft sm:block">{cs.blurb}</p>
           <LaptopPenguin
             title=""
             className="pointer-events-none my-auto h-36 w-auto pt-4 transition duration-500 group-hover:-translate-y-1.5 group-hover:scale-105 sm:h-56 md:h-64"
@@ -105,7 +108,10 @@ export default function Dashboard() {
           className={`${half} col-start-2 hover:bg-lilac focus-visible:bg-lilac md:col-start-3`}
         >
           <h2 className="text-[1.9rem] font-bold leading-none text-plum min-[400px]:text-4xl sm:text-6xl lg:text-7xl">Business</h2>
-          <p className="mt-2 max-w-[16rem] text-sm text-plum-soft sm:text-base">{business.blurb}</p>
+          <p className="mt-3 font-display text-base font-bold leading-tight text-accent sm:text-xl">{business.school}</p>
+          <p className="mt-1 text-xs font-medium text-plum sm:text-sm">{business.program}</p>
+          <p className="text-xs text-plum-soft sm:text-sm">Class of {business.gradYear}</p>
+          <p className="mt-2 hidden max-w-[16rem] text-sm text-plum-soft sm:block">{business.blurb}</p>
           <SuitPenguin
             title=""
             className="pointer-events-none my-auto h-36 w-auto pt-4 transition duration-500 group-hover:-translate-y-1.5 group-hover:scale-105 sm:h-56 md:h-64"
