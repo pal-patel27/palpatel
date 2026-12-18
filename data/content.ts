@@ -166,12 +166,9 @@ export const business = {
   } satisfies Education as Education,
 
   stats: [
-    { value: 274000, suffix: "+", label: "students in chapter network" },
-    { value: 40, suffix: "+", label: "members mentored" },
-    { value: 8, prefix: "Top ", label: "global placement (DECA)" },
-    { value: 60, suffix: "+", label: "member club led" },
+    { value: 8, prefix: "Top ", label: "international placement (DECA)" },
+    { value: 2, label: "internships" },
     { value: 3000, prefix: "$", suffix: "+", label: "raised in sponsorships" },
-    { value: 100, suffix: "+", label: "individuals served" },
   ] satisfies Stat[] as Stat[],
 
   experience: [
