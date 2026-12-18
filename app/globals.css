@@ -56,11 +56,17 @@ h4 {
   border-radius: 6px;
 }
 
-/* Hide the native cursor only when the custom cursor is active
-   (class is added by <CustomCursor/> on fine-pointer devices). */
-html.has-custom-cursor,
-html.has-custom-cursor * {
-  cursor: none !important;
+/* Purple cursors (normal shapes). Edit the SVGs in public/cursors/ to restyle. */
+html {
+  cursor: url("/cursors/arrow.svg") 4 2, auto;
+}
+a,
+button,
+[role="button"],
+label,
+summary,
+select {
+  cursor: url("/cursors/hand.svg") 9 3, pointer;
 }
 
 /* ─── Penguin idle animations ─────────────────────────────────── */

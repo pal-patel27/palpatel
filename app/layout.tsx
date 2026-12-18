@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
-import CustomCursor from "@/components/CustomCursor";
 import Footer from "@/components/Footer";
 import Nav from "@/components/Nav";
 import Providers from "@/components/Providers";
@@ -57,7 +56,6 @@ export default function RootLayout({
           Skip to content
         </a>
         <Providers>
-          <CustomCursor />
           <Nav />
           <main id="main" className="flex-1">
             {children}
