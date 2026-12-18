@@ -286,7 +286,11 @@ export const funFacts: FunFact[] = [
     front: "Skydiving & hiking",
     back: "I love hiking and skydiving. Next goal: getting my skydiving licence!",
   },
-  { emoji: "🐧", front: "I love penguins", back: "Hence the two running this website." },
+  {
+    emoji: "✈️",
+    front: "I love traveling",
+    back: "Countries visited so far: India, Mexico, Australia and the United States (California, Florida, Atlanta, Pennsylvania, New York, New Jersey and Chicago).",
+  },
   {
     emoji: "🌐",
     front: "Model United Nations",
