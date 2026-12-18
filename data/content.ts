@@ -38,6 +38,8 @@ export type Project = {
   dates: string;
   stack: string[];
   bullets: string[];
+  /** Optional badge next to the name, e.g. "Currently building". Delete when it ships. */
+  status?: string;
   link?: string;
 };
 
@@ -88,6 +90,7 @@ export const cs = {
   projects: [
     {
       name: "LocalRewards",
+      status: "Currently building",
       subtitle: "Shared loyalty platform for local businesses",
       dates: "Sep 2026 – Present",
       stack: ["React Native", "Next.js", "Firebase", "Stripe", "Mapbox"],

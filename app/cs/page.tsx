@@ -49,7 +49,18 @@ export default function CsPage() {
               <Card className="flex h-full flex-col">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <h3 className="text-2xl font-bold text-plum">{p.name}</h3>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                      <h3 className="text-2xl font-bold text-plum">{p.name}</h3>
+                      {p.status && (
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-lilac px-2.5 py-0.5 text-xs font-semibold text-accent">
+                          <span aria-hidden className="relative flex h-2 w-2">
+                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
+                            <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+                          </span>
+                          {p.status}
+                        </span>
+                      )}
+                    </div>
                     {p.subtitle && <p className="font-medium text-accent">{p.subtitle}</p>}
                   </div>
                   <span className="shrink-0 rounded-full bg-lavender px-3 py-1 text-xs font-semibold text-plum-soft">{p.dates}</span>
