@@ -5,12 +5,14 @@ import { Bullets, ButtonLink, Card, CertList, EducationCard, PillList, Section, 
 import { ArrowUpRightIcon, GitHubIcon } from "@/components/icons";
 import { LaptopPenguin, SuitPenguin } from "@/components/penguins";
 import { business, cs, links } from "@/data/content";
-import { SHOW_DRAFTS } from "@/lib/todo";
+import { SHOW_DRAFTS, isTodo } from "@/lib/todo";
 
 export const metadata: Metadata = {
   title: "CS",
   description: "Pal Patel's computer science side: Waterloo BCS, projects like LocalRewards and Numberle, hackathons and technical skills.",
 };
+
+const filled = (v?: string) => !!v && (SHOW_DRAFTS || !isTodo(v));
 
 export default function CsPage() {
   const hackathons = cs.hackathons.filter((h) => SHOW_DRAFTS || !h.placeholder);
@@ -98,18 +100,23 @@ export default function CsPage() {
                     )}
                     <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
                       <h3 className="text-xl font-bold text-plum">{h.name}</h3>
-                      <p className="text-sm font-medium text-plum-soft">{h.date}</p>
+                      {filled(h.date) && <p className="text-sm font-medium text-plum-soft">{h.date}</p>}
                     </div>
-                    <dl className="mt-4 grid gap-3 sm:grid-cols-2">
-                      <div className="rounded-2xl bg-lavender px-4 py-3">
-                        <dt className="text-xs font-semibold uppercase tracking-wider text-plum-soft">Built</dt>
-                        <dd className="mt-0.5 font-medium text-plum">{h.project}</dd>
-                      </div>
+                    <dl className={`mt-4 grid gap-3 ${filled(h.project) ? "sm:grid-cols-2" : ""}`}>
+                      {filled(h.project) && (
+                        <div className="rounded-2xl bg-lavender px-4 py-3">
+                          <dt className="text-xs font-semibold uppercase tracking-wider text-plum-soft">Built</dt>
+                          <dd className="mt-0.5 font-medium text-plum">{h.project}</dd>
+                        </div>
+                      )}
                       <div className="rounded-2xl bg-lavender px-4 py-3">
                         <dt className="text-xs font-semibold uppercase tracking-wider text-plum-soft">Result</dt>
                         <dd className="mt-0.5 font-medium text-accent">{h.result}</dd>
                       </div>
                     </dl>
+                    {h.takeaway && (
+                      <p className="mt-4 border-l-2 border-primary pl-4 leading-relaxed text-plum-soft">{h.takeaway}</p>
+                    )}
                     {h.link && (
                       <a href={h.link} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-accent hover:underline">
                         View project <ArrowUpRightIcon width={14} height={14} />

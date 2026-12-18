@@ -3,6 +3,7 @@
  *  ALL SITE CONTENT LIVES HERE.
  *  Edit text in this file; components read from it automatically.
  *  Search for "TODO" to find every placeholder you still need to fill.
+ *  Tip: wrap words in **double asterisks** in any bullet point to make them bold.
  * ─────────────────────────────────────────────────────────────────
  */
 
@@ -45,6 +46,8 @@ export type Hackathon = {
   date: string;
   project: string;
   result: string;
+  /** Optional one or two sentences on what you learned. */
+  takeaway?: string;
   link?: string;
   placeholder?: boolean; // remove once filled in
 };
@@ -108,6 +111,14 @@ export const cs = {
   ] satisfies Project[] as Project[],
 
   hackathons: [
+    {
+      name: "FinNova Hacks",
+      date: "TODO: Month YYYY", // hidden on the live site until filled in
+      project: "TODO: What you built", // hidden on the live site until filled in
+      result: "🏆 1st place",
+      takeaway:
+        "It pushed me to think more critically about how technical solutions can drive real financial impact, especially under time pressure.",
+    },
     {
       name: "TODO: Hackathon name",
       date: "TODO: Month YYYY",
@@ -193,7 +204,7 @@ export const business = {
       bullets: [
         "Mentored 40+ members, contributing to 35+ provincial and 5 international qualifications.",
         "Designed and delivered 15+ training workshops.",
-        "Competed internationally 3 times, earning a top 8 global placement.",
+        "**Won 8th place internationally in Hospitality & Consulting**, after competing at the international level 3 times.",
       ],
     },
     {

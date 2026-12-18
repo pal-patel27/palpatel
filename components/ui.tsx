@@ -50,13 +50,32 @@ export function Card({ children, className = "" }: { children: ReactNode; classN
   );
 }
 
+/** Renders **double-asterisk** parts of a content string in bold. */
+export function RichText({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+        part.startsWith("**") && part.endsWith("**") ? (
+          <strong key={i} className="font-semibold text-plum">
+            {part.slice(2, -2)}
+          </strong>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  );
+}
+
 export function Bullets({ items }: { items: string[] }) {
   return (
     <ul className="space-y-2.5">
       {items.map((b) => (
         <li key={b} className="flex gap-3 leading-relaxed text-plum-soft">
           <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-          <span>{b}</span>
+          <span>
+            <RichText text={b} />
+          </span>
         </li>
       ))}
     </ul>
